@@ -1,9 +1,11 @@
-const CACHE_NAME = 'sound-pad-v1';
+const CACHE_NAME = 'sound-pad-v3';
 const ASSETS = [
   './',
   './index.html',
   './styles.css',
   './app.js',
+  './icons.js',
+  './default-pads.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png'
