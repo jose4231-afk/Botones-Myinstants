@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#111318">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Sound Pad">
+  <title>Sound Pad</title>
+  <link id="app-manifest" rel="manifest">
+  <link id="app-icon" rel="icon" type="image/png">
+  <link id="app-apple-icon" rel="apple-touch-icon">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Sound Pad</p>
+        <h1>Mis botones</h1>
+      </div>
+      <button id="add-btn" class="icon-btn" aria-label="Añadir botón" title="Añadir botón">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M12 5v14M5 12h14"/>
+        </svg>
+      </button>
+    </header>
+
+    <main>
+      <div id="grid" class="grid" aria-live="polite"></div>
+      <div id="empty" class="empty hidden">
+        <div class="empty-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+          </svg>
+        </div>
+        <p>No hay botones todavía</p>
+        <button id="empty-add" class="ghost-btn">Crear el primero</button>
+      </div>
+    </main>
+  </div>
+
+  <div id="editor" class="editor hidden" role="dialog" aria-modal="true" aria-labelledby="editor-title">
+    <form id="editor-form" class="editor-card">
+      <div class="editor-head">
+        <h2 id="editor-title">Nuevo botón</h2>
+        <button type="button" id="close-editor" class="icon-btn small" aria-label="Cerrar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M6 6l12 12M18 6l-12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <label class="field">
+        <span>Nombre</span>
+        <input id="name-input" type="text" maxlength="24" placeholder="Ej. Aplausos" autocomplete="off">
+      </label>
+
+      <label class="field">
+        <span>Color</span>
+        <div class="color-row">
+          <input id="color-input" type="color" value="#6C8CFF">
+          <div id="color-presets" class="presets"></div>
+        </div>
+      </label>
+
+      <div class="field">
+        <span>Audio</span>
+        <input id="audio-input" type="file" accept="audio/*" hidden>
+        <div class="audio-row">
+          <button type="button" id="pick-audio" class="ghost-btn full">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M12 16V4m0 0l-4 4m4-4l4 4M4 20h16"/>
+            </svg>
+            <span id="audio-label">Subir audio</span>
+          </button>
+          <button type="button" id="clear-audio" class="icon-btn small danger hidden" aria-label="Quitar audio" title="Quitar audio">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>
+            </svg>
+          </button>
+        </div>
+        <p id="audio-name" class="hint">Sin audio asignado.</p>
+      </div>
+
+      <label class="field">
+        <div class="field-head">
+          <span>Volumen</span>
+          <output id="volume-value" class="value">100%</output>
+        </div>
+        <input id="volume-input" type="range" min="0" max="100" value="100" step="1">
+      </label>
+
+      <div class="editor-actions">
+        <button type="button" id="delete-btn" class="danger-btn hidden">Eliminar</button>
+        <div class="spacer"></div>
+        <button type="button" id="cancel-btn" class="ghost-btn">Cancelar</button>
+        <button type="submit" id="save-btn" class="primary-btn">Guardar</button>
+      </div>
+    </form>
+  </div>
+
+  <template id="pad-template">
+    <div class="pad-wrap">
+      <button class="pad" type="button">
+        <span class="pad-glow"></span>
+        <span class="pad-label"></span>
+        <span class="pad-status"></span>
+      </button>
+      <button class="pad-edit" type="button" aria-label="Editar botón">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+          <path d="M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+        </svg>
+      </button>
+    </div>
+  </template>
+
+  <script src="icons.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
